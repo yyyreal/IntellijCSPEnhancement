@@ -1,0 +1,18 @@
+# Gradle
+.gradle/
+.intellijPlatform/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA / JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+local.properties

@@ -1,0 +1,99 @@
+<idea-plugin>
+    <id>com.yyyreal.drogon-csp-enhancer</id>
+    <name>Drogon CSP Enhancer</name>
+    <vendor email="c070533@gmail.com" url="https://github.com/yyyreal">Yangyang Real</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends>com.intellij.modules.xml</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- File Type & Language -->
+        <fileType
+                name="Drogon CSP"
+                implementationClass="com.yyyreal.drogoncsp.lang.CspFileType"
+                fieldName="INSTANCE"
+                language="DrogonCSP"
+                extensions="csp"/>
+
+        <lang.fileViewProviderFactory
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.lang.CspFileViewProviderFactory"/>
+
+        <lang.parserDefinition
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.lang.parser.CspParserDefinition"/>
+
+        <!-- Syntax Highlighting -->
+        <lang.syntaxHighlighterFactory
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.highlighting.CspSyntaxHighlighterFactory"/>
+
+        <editorHighlighterProvider
+                filetype="Drogon CSP"
+                implementationClass="com.yyyreal.drogoncsp.highlighting.CspEditorHighlighterProvider"/>
+
+        <colorSettingsPage
+                implementation="com.yyyreal.drogoncsp.highlighting.CspColorSettingsPage"/>
+
+        <!-- Editor Features -->
+        <lang.braceMatcher
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.editor.CspBraceMatcher"/>
+
+        <lang.commenter
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.editor.CspCommenter"/>
+
+        <!-- Code Completion -->
+        <completion.contributor
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.completion.CspCompletionContributor"/>
+
+        <completion.contributor
+                language="HTML"
+                implementationClass="com.yyyreal.drogoncsp.completion.CspHtmlTagCompletionContributor"/>
+
+        <!-- Navigation References for <%view%> and <%layout%> -->
+        <psi.referenceContributor
+                language="DrogonCSP"
+                implementation="com.yyyreal.drogoncsp.psi.CspReferenceContributor"/>
+
+        <!-- Spell Checking -->
+        <spellchecker.support
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.spellcheck.CspSpellcheckingStrategy"/>
+
+        <spellchecker.bundledDictionaryProvider
+                implementation="com.yyyreal.drogoncsp.spellcheck.DrogonBundledDictionaryProvider"/>
+
+        <!-- Settings & Notifications -->
+        <applicationService
+                serviceImplementation="com.yyyreal.drogoncsp.settings.DrogonCspSettings"/>
+
+        <applicationConfigurable
+                id="com.yyyreal.drogoncsp.settings"
+                parentId="tools"
+                displayName="Drogon CSP Enhancer"
+                instance="com.yyyreal.drogoncsp.settings.DrogonCspConfigurable"/>
+
+        <notificationGroup
+                id="Drogon CSP Enhancer"
+                displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action
+                id="com.yyyreal.drogoncsp.action.GenerateCspViewAction"
+                class="com.yyyreal.drogoncsp.action.GenerateCspViewAction"
+                text="Generate Drogon View (C++/H)"
+                description="Generate C++ source and header files from the current Drogon .csp template using drogon_ctl"
+                icon="/icons/cspFile.svg">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="first"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="first"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift D"/>
+        </action>
+    </actions>
+</idea-plugin>
