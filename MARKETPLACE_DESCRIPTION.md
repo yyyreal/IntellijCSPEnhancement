@@ -11,6 +11,7 @@
 **Key Features:**
 - **Layered Syntax Highlighting (Zero False Positives)**: Full HTML + C++ + Drogon CSP highlighting for `<%inc ... %>`, `<%c++ ... %>`, `<%view ... %>`, `<%layout ... %>`, `{% ... %}`, `[[ ... ]]`, `[[]]`, `$$`, and `@@` — properly handling edge cases such as `#include<json/json.h>` without spaces, quoted C++ strings inside HTML attributes (`value="{% configs["KEY"].asString() %}"`), and cross-block C++ control flow.
 - **Context-Aware Code Completion**: Completions for CSP directives, Drogon symbols (`@@`, `$$`, `HttpViewData`, `Json::Value` methods), C++ keywords and headers, file-local C++ variables, `.csp` view/layout files (with `Ctrl+Click` navigation), and native HTML.
+- **HTML-Aware Code Formatting**: Format `.csp` files (`Ctrl+Alt+L` / `Cmd+Alt+L`) using your project's HTML indentation and line-wrapping style while keeping embedded C++/CSP blocks intact.
 - **Spell Checking**: Integrated typo checking across HTML, C++ comments, string literals, identifiers, and view-data keys, bundled with a Drogon terminology dictionary.
 - **One-Click `drogon_ctl` View Generation**: Compile the current `.csp` file to `.h` and `.cc` (with optional `.cpp` rename and `-n` / `--path-to-namespace` flags) in the same directory, automatically format generated files using your project's active Code Style / `.clang-format`, and confirm a target to insert them directly into `CMakeLists.txt`.
 
@@ -32,6 +33,7 @@
 **核心功能：**
 - **精准分层代码高亮（零误报红线）**：原生支持 HTML + C++ + Drogon CSP 分层高亮，完整覆盖 `<%inc ... %>`、`<%c++ ... %>`、`<%view ... %>`、`<%layout ... %>`、`{% ... %}`、`[[ ... ]]`、`[[]]`、`$$` 与 `@@`；彻底解决 `<%inc #include<json/json.h>%>`、HTML 属性内嵌带引号表达式 `value="{% configs["KEY"].asString() %}"` 以及跨块 C++ 控制流被误报红线的问题。
 - **上下文代码补全**：支持 CSP 模板标签、Drogon 常用符号（`@@`、`$$`、`HttpViewData`、`Json::Value` 成员）、C++ 关键字与头文件、当前文件 C++ 局部变量、同工程 `.csp` 视图/布局文件（支持 `Ctrl+Click` 跳转）及原生 HTML 补全。
+- **HTML 感知代码格式化**：支持在 `.csp` 编辑器中使用 `Ctrl+Alt+L` / `Cmd+Alt+L` 按工程 HTML 规范自动调整缩进与换行，同时保持内嵌 C++/CSP 块完整不被破坏。
 - **拼写检查**：支持 HTML 文本、C++ 注释、字符串、标识符与视图数据键的拼写检查，内置 Drogon 常用词典避免误报。
 - **一键 `drogon_ctl` 生成、格式化与 CMake 集成**：在当前 `.csp` 同目录下生成 `.h` 与 `.cc` 文件（支持可选重命名为 `.cpp`、配置 `-n` 命名空间或 `--path-to-namespace`），自动按当前工程的代码格式规范（含 `.clang-format`）完成格式化，并弹窗让用户确认目标 Target 后直接写入 `CMakeLists.txt`。
 

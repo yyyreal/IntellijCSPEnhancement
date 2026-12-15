@@ -2,7 +2,9 @@ package com.yyyreal.drogoncsp
 
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.lang.html.HTMLLanguage
+import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.psi.PsiErrorElement
+import com.intellij.psi.codeStyle.CodeStyleManager
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.yyyreal.drogoncsp.lang.CspLanguage
@@ -132,5 +134,62 @@ class CspPlatformIntegrationTest : BasePlatformTestCase() {
         val lookups = myFixture.lookupElementStrings.orEmpty()
         assertTrue("Expected HttpViewData get completion, got: $lookups", lookups.any { it.startsWith("get<") })
         assertTrue("Expected HttpViewData find completion, got: $lookups", lookups.any { it.startsWith("find(") })
+    }
+
+    fun testCodeFormattingIndentsHtmlAndPreservesCspBlocks() {
+        val unformatted = """
+<%inc #include<json/json.h>%>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<body>
+<table>
+<tr>
+<td rowspan="3">服务器配置</td>
+<td><label><input type="text" name="UPLOAD_SERVER_IP" value="{% configs["UPLOAD_SERVER_IP"].asString() %}"></label></td>
+</tr>
+</table>
+<ul>
+<%c++ for (const auto &item : items) { %>
+<li>{% item %}</li>
+<%c++ } %>
+</ul>
+</body>
+</html>
+        """.trimIndent()
+
+        val psiFile = myFixture.configureByText("format_test.csp", unformatted)
+        WriteCommandAction.runWriteCommandAction(project) {
+            CodeStyleManager.getInstance(project).reformat(psiFile)
+        }
+
+        val formatted = psiFile.text
+        // Verify HTML hierarchy indentation was applied
+        assertTrue(
+            "Expected <tr> to be indented inside <table>, got:\n$formatted",
+            formatted.contains("\n    <tr>\n")
+        )
+        assertTrue(
+            "Expected <td> to be indented inside <tr>, got:\n$formatted",
+            formatted.contains("\n        <td rowspan=\"3\">服务器配置</td>\n")
+        )
+        // Verify CSP blocks inside <ul> are indented and preserved intact
+        assertTrue(
+            "Expected <%c++ ... %> inside <ul> to be indented, got:\n$formatted",
+            formatted.contains("\n    <%c++ for (const auto &item : items) { %>\n")
+        )
+        assertTrue(
+            "Expected <li> inside <ul> to be indented, got:\n$formatted",
+            formatted.contains("\n    <li>{% item %}</li>\n")
+        )
+        // Verify compact #include and quoted expression attribute remain completely intact
+        assertTrue(formatted.contains("<%inc #include<json/json.h>%>"))
+        assertTrue(formatted.contains("""value="{% configs["UPLOAD_SERVER_IP"].asString() %}""""))
+
+        // Verify zero errors after formatting
+        val highlightErrors = myFixture.doHighlighting(HighlightSeverity.ERROR)
+        assertTrue(
+            "Expected zero errors after formatting, got: ${highlightErrors.map { it.description }}",
+            highlightErrors.isEmpty()
+        )
     }
 }

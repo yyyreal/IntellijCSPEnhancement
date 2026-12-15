@@ -109,6 +109,9 @@ intellijPlatform {
               <li><strong>Smart Code Completion</strong>: Auto-completion for CSP directives, Drogon context symbols
                   (<code>@@</code>, <code>$$</code>, <code>HttpViewData</code>, <code>Json::Value</code>), C++ keywords, headers,
                   file-local variables, view/layout files, and native HTML.</li>
+              <li><strong>HTML-Aware Code Formatting</strong>: Reformat <code>.csp</code> files (<code>Ctrl+Alt+L</code> /
+                  <code>Cmd+Alt+L</code>) using your project's HTML indentation &amp; line-wrapping rules while keeping
+                  embedded C++ and CSP directives intact.</li>
               <li><strong>Spell Checking</strong>: Integrated typo detection across HTML, C++ comments, strings, identifiers,
                   and view-data keys, bundled with a Drogon dictionary.</li>
               <li><strong>One-Click <code>drogon_ctl</code> Generation</strong>: Generate <code>.h</code> &amp; <code>.cc</code>

@@ -37,6 +37,10 @@
                 implementation="com.yyyreal.drogoncsp.highlighting.CspColorSettingsPage"/>
 
         <!-- Editor Features -->
+        <lang.formatter
+                language="DrogonCSP"
+                implementationClass="com.yyyreal.drogoncsp.formatting.CspFormattingModelBuilder"/>
+
         <lang.braceMatcher
                 language="DrogonCSP"
                 implementationClass="com.yyyreal.drogoncsp.editor.CspBraceMatcher"/>
