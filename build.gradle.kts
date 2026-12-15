@@ -121,6 +121,12 @@ intellijPlatform {
         """.trimIndent()
 
         changeNotes = """
+            <h3>1.1.0</h3>
+            <ul>
+              <li>Added HTML-aware code formatting (<code>Ctrl+Alt+L</code> / <code>Cmd+Alt+L</code>) and auto-indentation
+                  for <code>.csp</code> files via <code>TemplateLanguageFormattingModelBuilder</code>, preserving embedded
+                  C++ blocks, compact <code>#include&lt;...&gt;</code> directives, and quoted attribute expressions.</li>
+            </ul>
             <h3>1.0.0</h3>
             <ul>
               <li>Initial release of Drogon CSP Enhancer.</li>
