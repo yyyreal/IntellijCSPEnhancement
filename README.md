@@ -3,8 +3,8 @@
 [![JetBrains Marketplace](https://img.shields.io/badge/JetBrains%20Marketplace-Get%20Plugin-000000?style=for-the-badge&logo=jetbrains&logoColor=white)](https://plugins.jetbrains.com/plugin/37367)
 
 [![Version](https://img.shields.io/jetbrains/plugin/v/37367.svg?label=Marketplace%20Version)](https://plugins.jetbrains.com/plugin/37367)
-[![Downloads](https://img.shields.io/jetbrains/plugin/d/37367.svg)](https://plugins.jetbrains.com/plugin/37367)
-[![Rating](https://img.shields.io/jetbrains/plugin/r/rating/37367.svg)](https://plugins.jetbrains.com/plugin/37367)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/37367.svg?label=Downloads)](https://plugins.jetbrains.com/plugin/37367)
+[![Rating](https://img.shields.io/jetbrains/plugin/r/rating/37367.svg?label=Rating)](https://plugins.jetbrains.com/plugin/37367)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An IntelliJ Platform plugin (primarily targeting **CLion**, compatible with both **CLion Nova** and **CLion Classic** engines) that enhances editing and code generation for [Drogon C++ Server Pages (`.csp`)](https://drogonframework.github.io/drogon-docs/#/ENG/ENG-06-View?id=view) files.
