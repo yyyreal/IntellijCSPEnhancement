@@ -1,7 +1,7 @@
 # Drogon CSP Enhancer
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.1-brightgreen.svg)](CHANGELOG.md)
 
 An IntelliJ Platform plugin (primarily targeting **CLion**, compatible with both **CLion Nova** and **CLion Classic** engines) that enhances editing and code generation for [Drogon C++ Server Pages (`.csp`)](https://drogonframework.github.io/drogon-docs/#/ENG/ENG-06-View?id=view) files.
 
@@ -23,7 +23,7 @@ An IntelliJ Platform plugin (primarily targeting **CLion**, compatible with both
 # Run unit & platform tests
 ./gradlew test
 
-# Build JetBrains Marketplace distributable zip (build/distributions/drogon-csp-enhancer-1.1.0.zip)
+# Build JetBrains Marketplace distributable zip (build/distributions/drogon-csp-enhancer-1.1.1.zip)
 ./gradlew buildPlugin
 ```
 

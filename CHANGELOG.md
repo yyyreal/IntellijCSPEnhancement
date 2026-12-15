@@ -2,6 +2,11 @@
 
 All notable changes to **Drogon CSP Enhancer** follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
+## [1.1.1] - 2026-12-15
+
+### Changed
+- Embedded bilingual (English & Chinese) Description and Getting Started directly into `pluginConfiguration.description` (patched into `META-INF/plugin.xml`) so both JetBrains Marketplace and CLion Plugin Manager display English and Chinese documentation.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
